@@ -32,9 +32,9 @@ interfaces can start the app themselves.
 | `query` (pipe) | `query`             | `gameid` for queries that address one game |
 
 - `show` opens the app or a game page. Without `gameid` it brings the main window forward.
-- `install` opens the game page and starts the download. If the game is already installed, it only opens the page.
+- `install` opens the Downloads tab and starts the download. If the game is already installed, it only opens the game page.
 - `uninstall` opens the game page and the uninstall confirmation. The game is removed only after you confirm.
-- `start` launches an installed game. If the game is missing and `autoinstall` is not `false`, a GameVault+ subscriber gets the normal install flow; everyone else gets the game page.
+- `start` launches an installed game. If the game is missing and `autoinstall` is not `false`, a GameVault+ subscriber gets the normal download flow in the Downloads tab; everyone else gets the game page.
 - `help` and `version` open a dialog in the desktop app; GameVault has no console window.
 - `query` is answered through the named pipe only. A URI-delivered query has no channel to return a result.
 
@@ -43,7 +43,7 @@ interfaces can start the app themselves.
 - `gameid` and `versionid` are positive integers.
 - `minimized=true` keeps the window in the background. `minimized=false` brings it forward.
 - Without `minimized`, `show`, `install` and `uninstall` bring the window forward. `start` and `query` stay in the background, so a game can launch without interrupting you.
-- `autoinstall` controls only `start`. It defaults to `true`; use `autoinstall=false` to open the game page instead of installing.
+- `autoinstall` controls only `start`. It defaults to `true`; use `autoinstall=false` to open the game page instead of downloading.
 - Parameter names in URIs are case-insensitive (`gameID` works).
 
 ## Command line
@@ -203,7 +203,8 @@ public static class GameVaultInteraction
 `install` and `uninstall` require an active GameVault+ subscription for the
 connected server. Without one, the GameVault+ checkout opens instead of acting
 on the game. `start` still works for installed games; for a missing game it only
-auto-installs for subscribers, otherwise it opens the game page.
+auto-installs for subscribers in the Downloads tab, otherwise it opens the game
+page.
 
 Calls started from the app's own interface are not affected. Uninstall requests
 from any interface go through the normal confirmation dialog.
