@@ -25,6 +25,7 @@ local automation: extraction, installation, launching and playtime tracking.
 | Hand off a download to the desktop app    | n/a               | ✅ via `gamevault://install` (GameVault+) |
 | Local folders, shortcuts, tray            | ✅                | ❌                                        |
 | GameVault+ account and subscription       | ✅                | ✅                                        |
+| Community themes                          | ✅                | ✅                                        |
 | Discord presence, Steam sync, client APIs | ✅                | ❌                                        |
 | Updater                                   | ✅ built-in       | ⚠️ via the server admin page              |
 

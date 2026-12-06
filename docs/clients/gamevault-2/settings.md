@@ -31,7 +31,9 @@ sense in a browser.
 
 ## Appearance
 
-- **Theme**: light, dark or follow the system.
+- **Theme**: light, dark or follow the system. With GameVault+ you can import
+  community themes under **Community themes** and switch between them in the
+  same picker; see [Themes](../../gamevault-plus/themes.md).
 - **Zoom**: scale the interface.
 - **Streamer / OPSEC mode**: mask user names, emails and the server URL; see
   [OPSEC mode](opsec-mode.md).

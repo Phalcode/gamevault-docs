@@ -13,7 +13,7 @@ added as they are finished.
 :::note Client support
 GameVault+ works in GameVault 2 and GameVault 1. GameVault 2 supports the
 subscription, Discord Rich Presence, Steam library sync, the Playnite integration
-and the full client APIs. Cloud saves, multiple profiles and custom themes are
+and the full client APIs. Cloud saves, multiple profiles and premium themes are
 still GameVault 1 only. The[feature comparison](../clients/feature-parity.md#gamevault) lists the status of
 every GameVault+ feature.
 :::
@@ -28,7 +28,8 @@ Plans start at €4.99 per month.
 - [Playnite integration](./integrations/playnite.md)
 - [Steam integration](./integrations/steam.md)
 - [Discord integration](./integrations/discord.md)
-- [Additional built-in and custom themes](./themes.md) (GameVault 1 only)
+- [Additional premium themes](./themes.md) (GameVault 1 only)
+- [Community themes](./themes.md) for GameVault 2, including the community library
 - [Client APIs](./client-apis.md) for integrations
 - [Multiple profiles](./multi-profile.md) per installation (GameVault 1 only)
 

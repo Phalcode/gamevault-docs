@@ -250,13 +250,19 @@ In the desktop app:
   reachable and which game is shared.
 - The **Steam** card adds your installed games to Steam as Non-Steam Games.
   Restart Steam after switching it on.
-- Both switches stay disabled without an active GameVault+ subscription. Losing
-  the subscription removes the Discord presence and the Steam entries again.
+- **Community themes** are imported or installed from the community library
+  under **Settings → Appearance → Community themes**. They only change colours
+  and are a GameVault+ feature.
+- Both sync switches stay disabled without an active GameVault+ subscription.
+  Losing the subscription removes the Discord presence and the Steam entries
+  again. A selected community theme falls back to the built-in theme until the
+  subscription is active again.
 
-In the Web UI the page manages the account and subscription only; the local
-integrations need the desktop app. The full CLI, `gamevault://` and named pipe
-reference is in [Client APIs](../../gamevault-plus/client-apis.md), and the
-Playnite setup is in the [Playnite integration](../../gamevault-plus/integrations/playnite.md).
+In the Web UI the GameVault+ page manages the account and subscription. Community
+themes work in the browser too; Discord, Steam and the client APIs need the
+desktop app. The full CLI, `gamevault://` and named pipe reference is in
+[Client APIs](../../gamevault-plus/client-apis.md), and the Playnite setup is in
+the [Playnite integration](../../gamevault-plus/integrations/playnite.md).
 
 ## Minimising and exiting
 

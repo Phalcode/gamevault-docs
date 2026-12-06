@@ -62,10 +62,11 @@ funds development.
 ## Is GameVault+ available in GameVault 2?
 
 Yes. GameVault 2 supports the GameVault+ account and subscription, Discord Rich
-Presence, Steam library sync, Playnite and the client APIs. Cloud saves, multiple
-profiles, animated profile pictures and GameVault+ themes are still GameVault 1
-only; the [feature comparison](clients/feature-parity.md#gamevault) lists every
-feature with its status.
+Presence, Steam library sync, Playnite, community themes and the client APIs.
+Cloud saves, multiple profiles, animated profile pictures and premium themes are
+still GameVault 1 only; the
+[feature comparison](clients/feature-parity.md#gamevault) lists every feature
+with its status.
 
 ## How do I get Early Access builds?
 

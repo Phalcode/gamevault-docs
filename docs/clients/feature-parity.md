@@ -29,14 +29,14 @@ access. See [Web UI](gamevault-2/web-ui.md).
 per-game prefixes), macOS, multiple game versions with a version picker, launch
 logs, the built-in updater with channels, Streamer/OPSEC mode, tray integration
 and gamepad navigation. It also supports the GameVault+ account, Discord Rich
-Presence, Steam library sync and the client APIs.
+Presence, Steam library sync, Playnite, community themes and the client APIs.
 
-**GameVault 1 is ahead on:** cloud saves, multiple profiles, premium and custom
-themes and the Microsoft Store distribution.
+**GameVault 1 is ahead on:** cloud saves, multiple profiles, the premium theme
+catalogue and the Microsoft Store distribution.
 
-If you need cloud saves, multiple profiles or GameVault+ themes, stay on
-[GameVault 1](gamevault-1/overview.md). The GameVault+ account, Discord, Steam,
-Playnite and client API features work in
+If you need cloud saves, multiple profiles or the premium theme catalogue, stay
+on [GameVault 1](gamevault-1/overview.md). The GameVault+ account, Discord,
+Steam, Playnite, community themes and client API features work in
 [GameVault 2](gamevault-2/overview.md).
 
 ## Platforms and distribution
@@ -112,31 +112,34 @@ Playnite and client API features work in
 
 ## Settings, data and customization
 
-| Feature                             | GameVault 1 | GameVault 2 | Notes                                                                               |
-| ----------------------------------- | ----------- | ----------- | ----------------------------------------------------------------------------------- |
-| Light, dark, system theme           | ✅          | ✅          |                                                                                     |
-| Interface translation               | ❌          | ✅          | Local Mozilla engine, works offline after the one-time model download               |
-| Custom and premium themes           | ✅          | ❌          | GameVault+ feature, [#49](https://github.com/Phalcode/gamevault-frontend/issues/49) |
-| Ignore list                         | ✅          | ✅          |                                                                                     |
-| Clear image cache                   | ✅          | ✅          |                                                                                     |
-| Crash logs                          | ✅          | ⚠️          | GameVault 2 has launch logs and diagnostic logging                                  |
-| Embedded browser settings           | ✅          | n/a         | GameVault 2 uses the system WebView instead of an embedded browser                  |
-| Zoom, volume, hardware acceleration | ✅          | ✅          |                                                                                     |
+| Feature                             | GameVault 1 | GameVault 2 | Notes                                                                                       |
+| ----------------------------------- | ----------- | ----------- | ------------------------------------------------------------------------------------------- |
+| Light, dark, system theme           | ✅          | ✅          |                                                                                             |
+| Interface translation               | ❌          | ✅          | Local Mozilla engine, works offline after the one-time model download                       |
+| Community themes                    | ✅          | ✅          | GameVault+ feature. Import `.gvtheme` files under Settings → Appearance → Community themes. |
+| Premium built-in themes             | ✅          | ❌          | GameVault+ feature, the GameVault 1 premium catalogue has not been ported yet.              |
+| Ignore list                         | ✅          | ✅          |                                                                                             |
+| Clear image cache                   | ✅          | ✅          |                                                                                             |
+| Crash logs                          | ✅          | ⚠️          | GameVault 2 has launch logs and diagnostic logging                                          |
+| Embedded browser settings           | ✅          | n/a         | GameVault 2 uses the system WebView instead of an embedded browser                          |
+| Zoom, volume, hardware acceleration | ✅          | ✅          |                                                                                             |
 
 ## GameVault+
 
 GameVault+ works in both clients. The
 [GameVault+ documentation](../gamevault-plus/introduction.md) describes the
 features themselves. The account, Discord Rich Presence, Steam library sync,
-Playnite and the client APIs are available in GameVault 2; cloud saves, multiple
-profiles and GameVault+ themes are still GameVault 1 only.
+Playnite, community themes and the client APIs are available in GameVault 2;
+cloud saves, multiple profiles and the premium theme catalogue are still
+GameVault 1 only.
 
 | Feature                            | GameVault 1 | GameVault 2 | Notes                                                                                          |
 | ---------------------------------- | ----------- | ----------- | ---------------------------------------------------------------------------------------------- |
 | Account sign-in and license        | ✅          | ✅          | GameVault 2: **GameVault+** page; the licence is cached and survives restarts and offline use. |
 | Cloud saves (Ludusavi)             | ✅          | ❌          | [#47](https://github.com/Phalcode/gamevault-frontend/issues/47)                                |
 | Multiple profiles                  | ✅          | ❌          | [#48](https://github.com/Phalcode/gamevault-frontend/issues/48)                                |
-| Premium and custom themes          | ✅          | ❌          | [#49](https://github.com/Phalcode/gamevault-frontend/issues/49)                                |
+| Community themes                   | ✅          | ✅          | GameVault+ feature; import `.gvtheme` files in GameVault 2.                                    |
+| Premium themes                     | ✅          | ❌          | The GameVault 1 premium catalogue has not been ported yet.                                     |
 | Steam integration                  | ✅          | ✅          | GameVault 2: switch on the **Steam** card of the GameVault+ page; restart Steam.               |
 | Discord Rich Presence              | ✅          | ✅          | GameVault 2: switch on the **Discord** card of the GameVault+ page; desktop only.              |
 | Playnite integration               | ✅          | ✅          | Uses the client APIs; no separate Playnite login.                                              |

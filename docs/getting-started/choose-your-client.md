@@ -9,12 +9,12 @@ sidebar_position: 1
 GameVault has two clients. Both connect to the same server with the same
 account, so you can switch at any time without losing your library.
 
-|                 | GameVault 2                                 | GameVault 1                                             |
-| --------------- | ------------------------------------------- | ------------------------------------------------------- |
-| Platforms       | Windows, Linux, macOS, plus a browser build | Windows 10/11                                           |
-| Status          | Public beta                                 | Feature-complete, maintenance                           |
-| GameVault+      | Account, Discord, Steam, Playnite, APIs     | All GameVault+ features                                 |
-| Recommended for | Most users, and everyone on Linux or macOS  | Cloud saves, multiple profiles, themes, Microsoft Store |
+|                 | GameVault 2                                     | GameVault 1                                                     |
+| --------------- | ----------------------------------------------- | --------------------------------------------------------------- |
+| Platforms       | Windows, Linux, macOS, plus a browser build     | Windows 10/11                                                   |
+| Status          | Public beta                                     | Feature-complete, maintenance                                   |
+| GameVault+      | Account, Discord, Steam, Playnite, themes, APIs | All GameVault+ features                                         |
+| Recommended for | Most users, and everyone on Linux or macOS      | Cloud saves, multiple profiles, premium themes, Microsoft Store |
 
 The [feature comparison](../clients/feature-parity.md) lists every difference in
 detail, including the GameVault+ features that are still GameVault 1 only.
@@ -40,7 +40,7 @@ have yet.
 
 GameVault 1 is the original Windows client. It is feature-complete, receives
 maintenance updates only, and remains the client with cloud saves, multiple
-profiles and GameVault+ themes.
+profiles and the premium theme catalogue.
 
 Read the [GameVault 1 overview](../clients/gamevault-1/overview.md) before you
 install it.

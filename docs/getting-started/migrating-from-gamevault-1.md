@@ -41,10 +41,10 @@ created by GameVault 1 once the new one is verified.
 ## GameVault+ features
 
 GameVault+ works in both clients, and the subscription follows your Phalcode®
-account. Account sign-in, Discord Rich Presence, Steam library sync, Playnite and
-the client APIs are available in GameVault 2. Cloud saves, multiple profiles and
-GameVault+ themes are still GameVault 1 only. If you depend on those, keep using
-GameVault 1 until they arrive; the
+account. Account sign-in, Discord Rich Presence, Steam library sync, Playnite,
+community themes and the client APIs are available in GameVault 2. Cloud saves,
+multiple profiles and premium themes are still GameVault 1 only. If you depend on
+those, keep using GameVault 1 until they arrive; the
 [feature comparison](../clients/feature-parity.md#gamevault) lists every
 GameVault+ feature with its tracking issue.
 

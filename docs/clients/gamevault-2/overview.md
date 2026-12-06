@@ -12,8 +12,8 @@ server as the [Web UI](web-ui.md) for browser access.
 :::note Status
 GameVault 2 is in public beta. Bugs and missing features are expected.
 GameVault+ is available: the account, Discord Rich Presence, Steam library sync,
-Playnite and the client APIs work in GameVault 2. Cloud saves, multiple profiles
-and GameVault+ themes are still GameVault 1 only; the
+Playnite, community themes and the client APIs work in GameVault 2. Cloud saves,
+multiple profiles and the premium theme catalogue are still GameVault 1 only; the
 [feature comparison](../feature-parity.md#gamevault) lists the remaining gaps.
 :::
 
@@ -28,6 +28,8 @@ and GameVault+ themes are still GameVault 1 only; the
 - A built-in updater with stable, early-access and unstable channels.
 - The **GameVault+** page for the subscription, Discord Rich Presence, Steam
   library sync and the client APIs used by Playnite and other tools.
+- Community themes: import a `.gvtheme` file under
+  **Settings → Appearance → Community themes**.
 
 The [feature comparison](../feature-parity.md) shows what GameVault 2 does not
 support yet and links to the tracking issue for each gap.
