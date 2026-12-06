@@ -6,11 +6,17 @@ sidebar_position: 5
 
 GameVault+ supports cross-device savefile synchronization. Your GameVault server backs up saves automatically, so you can switch computers or reinstall a game without losing progress.
 
+:::note GameVault 2
+Cloud saves are not available in GameVault 2 yet. This page describes GameVault
+1; GameVault 2 support is tracked in
+[#47](https://github.com/Phalcode/gamevault-frontend/issues/47).
+:::
+
 ## Quick setup
 
 1. Set `SAVEFILES_ENABLED` to `true` on the server; see
    [save files](/docs/server/configuration.md#savefiles).
-2. Enable cloud saves in the client under **GameVault+ → Features → Cloud
+2. Enable cloud saves in GameVault 1 under **GameVault+ → Features → Cloud
    saves**.
 3. Give the server a persistent volume for save files; see
    [volumes](/docs/server/configuration.md#volumes).

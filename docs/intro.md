@@ -20,8 +20,8 @@ GameVault has two parts:
   - [GameVault 2](./clients/gamevault-2/overview.md), the actively developed
     client for Windows, Linux and macOS, plus the same interface in your browser
     as the [Web UI](./clients/gamevault-2/web-ui.md).
-  - [GameVault 1](./clients/gamevault-1/overview.md), the original client with
-    full GameVault+ support.
+  - [GameVault 1](./clients/gamevault-1/overview.md), the original client,
+    required for cloud saves, multiple profiles and GameVault+ themes.
 
 Not sure which one fits? [Choose your client](./getting-started/choose-your-client.md)
 or read the [feature comparison](./clients/feature-parity.md).
@@ -79,8 +79,9 @@ You do not need a server to look around. Use our demo instance:
 ### GameVault+
 
 [GameVault+](./gamevault-plus/introduction.md) is an optional subscription with
-cloud saves, multiple profiles, extra themes and integrations. It currently
-requires GameVault 1.
+cloud saves, multiple profiles, extra themes and integrations. It works in
+GameVault 2 for the account, Discord, Steam, Playnite and the client APIs; cloud
+saves, multiple profiles and themes remain GameVault 1 only.
 
 ## Support us
 

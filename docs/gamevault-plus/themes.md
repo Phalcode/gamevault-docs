@@ -6,6 +6,12 @@ sidebar_position: 3
 
 GameVault+ adds premium themes and lets you install custom ones.
 
+:::note GameVault 2
+GameVault 2 currently offers the built-in light, dark and system themes only.
+GameVault+ themes are still GameVault 1 only; GameVault 2 support is tracked in
+[#49](https://github.com/Phalcode/gamevault-frontend/issues/49).
+:::
+
 ## Premium themes
 
 GameVault+ ships with these themes:

@@ -161,8 +161,8 @@ the game.
 
 :::note
 Progress tracking does not include save games. Save game synchronisation is a
-[GameVault+](../../gamevault-plus/cloud-saves.md) feature and works separately
-from progress.
+[GameVault+](../../gamevault-plus/cloud-saves.md) feature that is currently
+available in GameVault 1 only; it is independent of progress.
 :::
 
 ## Community
@@ -234,6 +234,29 @@ while a controller is connected and in use:
 Menus and dialogs keep the navigation inside themselves, and going back to the
 library restores the focus to the card you opened. The same navigation works in
 the Web UI when the browser exposes the Gamepad API.
+
+## GameVault+ and integrations
+
+The **GameVault+** entry in the sidebar opens your subscription page. Sign in
+with your Phalcode® account to use the subscription, Discord Rich Presence, Steam
+library sync and the client APIs. The features are described in the
+[GameVault+ documentation](../../gamevault-plus/introduction.md); setup steps are
+in [Client setup](../../gamevault-plus/client-setup.md).
+
+In the desktop app:
+
+- The **Discord** card switches Rich Presence on or off. It is off by default
+  and needs the Discord desktop app running. The card shows whether Discord is
+  reachable and which game is shared.
+- The **Steam** card adds your installed games to Steam as Non-Steam Games.
+  Restart Steam after switching it on.
+- Both switches stay disabled without an active GameVault+ subscription. Losing
+  the subscription removes the Discord presence and the Steam entries again.
+
+In the Web UI the page manages the account and subscription only; the local
+integrations need the desktop app. The full CLI, `gamevault://` and named pipe
+reference is in [Client APIs](../../gamevault-plus/client-apis.md), and the
+Playnite setup is in the [Playnite integration](../../gamevault-plus/integrations/playnite.md).
 
 ## Minimising and exiting
 

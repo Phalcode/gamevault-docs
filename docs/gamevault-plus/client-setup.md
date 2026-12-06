@@ -1,37 +1,73 @@
 ---
 title: Client setup
-description: Activate GameVault+ in the GameVault 1 client and sign in with your subscription.
+description: Activate GameVault+ in GameVault 2 or GameVault 1 and sign in with your Phalcode account.
 sidebar_position: 2
 ---
 
-:::note GameVault 1
-GameVault+ is currently available in GameVault 1 only. Support for
-GameVault 2 is planned; the steps on this page describe GameVault 1.
-:::
+GameVault+ works in GameVault 2 and GameVault 1. You sign in once with your
+Phalcode® account; the subscription is tied to that account, not to a device or
+server.
 
-Activate GameVault+ on the client in two steps.
+## GameVault 2
 
-## Linking Your Phalcode® Account
+GameVault 2 has a **GameVault+** page in the sidebar, both in the desktop app
+and in the [Web UI](../clients/gamevault-2/web-ui.md).
 
-1. Open the GameVault Client Application and go to the `Settings` tab. Then, click on the `GameVault+` button.
-2. Click the `Log In` button and enter your credentials to sign in.
+1. Open **GameVault+** in the sidebar.
+2. In the **Account** card, select **Login or Register**.
+3. Sign in or create a Phalcode® account in the window that opens. The
+   GameVault+ page updates when the sign-in completes.
+4. Select **Subscribe to GameVault+** if the page says you are not subscribed,
+   then finish the checkout and select **Recheck License** on the page.
 
-The client stores the credentials for later starts.
+With an active subscription the page shows the start and renewal dates, the
+**Manage Billing** button and the GameVault+ feature cards.
 
-From now on, each time you start the application, it will automatically attempt to log in using the stored credentials and retrieve your licenses. If the credentials are no longer valid, you will be prompted to log in again.
+### Desktop app and Web UI
 
-## Retrieving Your License
+The desktop app stores its GameVault+ session locally, so the page keeps
+showing the last known subscription after a restart or while Phalcode cannot be
+reached. Recheck when you are back online.
 
-Upon successful login, the client will try to fetch your GameVault+ license.
+The Web UI signs in through your browser. It can manage the account and the
+subscription, but the local integrations are desktop-only: the **Discord** and
+**Steam** cards only show their switches in the [desktop app](../clients/gamevault-2/overview.md),
+and the [client APIs](client-apis.md) require the desktop app.
 
-If a valid license is found, you will see your license details and a button to manage your subscription in the GameVault+ Settings. If no license is found, an error message will be displayed.
+### Troubleshooting a missing licence
 
-You can also manually request to refresh your licenses using the `Refresh` button.
+- **Recheck License** in the subscription card fetches the state again.
+- If the page says your session expired, sign in again.
+- A newly purchased subscription can take a moment to confirm. Recheck after the
+  payment provider confirms it.
+- Logging out ends the GameVault+ session created by the sign-in window.
 
-### Offline Usage
+## GameVault 1 (legacy)
 
-Once the initial setup is complete, GameVault+ can be used offline.
+GameVault 1 is maintenance-only. Its GameVault+ settings are in
+**Settings → GameVault+**.
 
-When a valid license is detected during the setup process, an encrypted copy of the license is stored within the application, enabling offline usage. You can access GameVault+ offline with its license until the license expires.
+1. Open the GameVault client and go to **Settings → GameVault+**.
+2. Select **Log In** and enter your Phalcode® credentials.
+3. Keep the GameVault+ page open while it fetches your licence.
 
-Your offline licenses are renewed each time you log in, as long as an internet connection is available.
+The client stores the credentials and tries to sign in automatically on the
+next start. A valid licence is cached locally, so GameVault+ features keep
+working offline until the subscription period ends. **Refresh** fetches the
+licence again.
+
+## Verify
+
+- The GameVault+ page shows **You are subscribed to GameVault+** and your
+  renewal date.
+- The **Discord** and **Steam** switches on the GameVault+ page are enabled in
+  the desktop app.
+- A client API call such as `gamevault.exe install --gameid=3` proceeds instead
+  of opening the checkout.
+
+## Next steps
+
+- [Client APIs](client-apis.md)
+- [Discord integration](integrations/discord.md)
+- [Steam integration](integrations/steam.md)
+- [Playnite integration](integrations/playnite.md)

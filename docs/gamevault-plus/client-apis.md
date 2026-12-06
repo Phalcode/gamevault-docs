@@ -1,159 +1,148 @@
 ---
 title: Client APIs
-description: How GameVault+ client APIs extend the desktop client and which endpoints are available.
+description: Use the GameVault desktop client from the command line, gamevault:// links or the Windows named pipe, and read the query reference.
 sidebar_position: 4
 ---
 
-The GameVault Client APIs expose parts of the GameVault client application to GameVault+ subscribers. You can interact with the client through the command line, the `gamevault://` URI scheme, or a named pipe. These interfaces are mainly intended for third-party integrations such as the Playnite extension.
+The GameVault Client APIs let other programs drive the GameVault desktop app: open the app or a game page, install, uninstall and start games. GameVault 2 implements the same actions over the command line, the `gamevault://` URI scheme and the Windows named pipe, which is how the [Playnite integration](./integrations/playnite.md) talks to the client.
 
-This page explains the available APIs, their actions, and their parameters.
+The APIs are a GameVault+ feature. Without an active subscription, `install` and `uninstall` open the GameVault+ checkout instead, and `start` does not install a missing game automatically.
 
-## Available APIs
+## Availability
 
-### CLI
+| Interface    | Platforms             | Notes                                                                 |
+| ------------ | --------------------- | --------------------------------------------------------------------- |
+| Command line | Windows, Linux, macOS | Actions are forwarded to a running client, otherwise the app starts.  |
+| URI          | Windows, Linux, macOS | The desktop app registers the `gamevault://` scheme.                  |
+| Named pipe   | Windows               | The `GameVault` pipe returns one line for queries; actions run there. |
 
-Use the Command Line Interface (CLI) to interact with the GameVault client directly from a terminal.
+The named pipe only exists while the desktop app is running. The CLI and URI
+interfaces can start the app themselves.
 
-### URI
+## Actions and parameters
 
-Use the URI handler to trigger client actions through the custom `gamevault://` scheme.
+| Action         | Required parameters | Optional parameters                        |
+| -------------- | ------------------- | ------------------------------------------ |
+| `show`         | none                | `gameid`, `minimized`                      |
+| `install`      | `gameid`            | `versionid`, `minimized`                   |
+| `uninstall`    | `gameid`            | `minimized`                                |
+| `start`        | `gameid`            | `autoinstall`, `minimized`                 |
+| `help`         | none                | action name                                |
+| `version`      | none                | none                                       |
+| `query` (pipe) | `query`             | `gameid` for queries that address one game |
 
-### NamedPipe
+- `show` opens the app or a game page. Without `gameid` it brings the main window forward.
+- `install` opens the game page and starts the download. If the game is already installed, it only opens the page.
+- `uninstall` opens the game page and the uninstall confirmation. The game is removed only after you confirm.
+- `start` launches an installed game. If the game is missing and `autoinstall` is not `false`, a GameVault+ subscriber gets the normal install flow; everyone else gets the game page.
+- `help` and `version` open a dialog in the desktop app; GameVault has no console window.
+- `query` is answered through the named pipe only. A URI-delivered query has no channel to return a result.
 
-Use the named pipe to exchange messages with the GameVault client from another process on the same machine.
+### Parameter values
 
-## Usage
+- `gameid` and `versionid` are positive integers.
+- `minimized=true` keeps the window in the background. `minimized=false` brings it forward.
+- Without `minimized`, `show`, `install` and `uninstall` bring the window forward. `start` and `query` stay in the background, so a game can launch without interrupting you.
+- `autoinstall` controls only `start`. It defaults to `true`; use `autoinstall=false` to open the game page instead of installing.
+- Parameter names in URIs are case-insensitive (`gameID` works).
 
-The following sections show how to use each API.
+## Command line
 
-## Available Actions & Parameters
-
-The list below shows the supported actions and parameters. Bold parameters are required. An asterisk marks the default value.
-
-- `<none>`
-
-  - Supported for direct command-line usage only.
-  - Alias for `show`
-
-- `show`
-
-  - Starts and if the main application or a specific game.
-  - Parameters:
-    - `gameid=[id]`: Target a specific game to show.
-    - `minimized=[true/false*]`: Run the application minimized to the tray.
-
-- `install`
-
-  - Starts the download of a specific game defined by `gameid`.
-  - Additional parameters:
-    - **`gameid=[id]`: Target a specific game to install.**
-    - `minimized=[true/false*]`: Run the application minimized to the tray.
-
-- `uninstall`
-
-  - Uninstalls a specific game defined by `gameid`.
-  - Additional parameters:
-    - **`gameid=[id]`: Target a specific game to uninstall.**
-    - `minimized=[true/false*]`: Run the application minimized to the tray.
-
-- `start`
-
-  - Starts a specific game defined by `gameid`.
-  - Additional parameters:
-    - **`gameid=[id]`: Target a specific game to start.**
-    - `minimized=[true/false*]`: Run the application minimized to the tray.
-    - `autoinstall=[true/false*]`: Whether to automatically install the game if not already installed.
-
-- `help <action>`
-
-  - Displays help for the command line interface or a specific action.
-
-- `version`
-  - Displays the version of the GameVault client application.
-
-## URI "Query" Action
-
-The URI `query` action returns simple information from the client application. It does not replace server-side API access.
-
-Set the `query` parameter to one of the following values:
-
-- `exists`: Check if the provided `gameid`-parameter exists locally or on the configured server (True/False).
-- `installed`: Check if the provided `gameid`-parameter is installed (True/False).
-- `downloaded`: Check if the provided `gameid`-parameter is downloaded (True/False).
-- `getname`: Get the name of the game defined by `gameid`-parameter.
-- `getinstalldirectory`: Get the install directory of the game defined by `gameid`-parameter.
-- `getappversion`: Get the version of the application.
-- `getserverurl`: Get the URL that we're currently configured to point to.
-- `isloggedin`: Returns if the user is currently logged in (True/False).
-- `getallgames`: Returns a JSON string as Base64 with all games available on the server that the current GameVault client profile is connected to.
-
-## Command-line Examples
-
-Examples:
+Put the action first and the parameters after it. Options accept `--key=value` and `--key value`.
 
 ```ps1
-# Launch GameVault
+# Open GameVault
 gamevault.exe
 
-# Open GameVault in the background
-gamevault.exe --minimized=true
-
-# Show a specific game (ID 3)
+# Open a game page
 gamevault.exe show --gameid=3
 
-# Install a game (ID 3)
+# Start the download of a game
 gamevault.exe install --gameid=3
 
-# Uninstall a game (ID 3)
+# Uninstall a game (asks for confirmation)
 gamevault.exe uninstall --gameid=3
 
-# Start a game (ID 3)
+# Launch a game, installing it first if needed
 gamevault.exe start --gameid=3
 
-# Start a game (ID 3) and bring GameVault into view
+# Launch a game and bring GameVault into view
 gamevault.exe start --gameid=3 --minimized=false
 
-# Same as above without '='
-gamevault.exe start --gameid 3 --minimized false
+# Same parameters without "="
+gamevault.exe start --gameid 3 --autoinstall false
 
-# Display help screen
+# Show help or the client version
 gamevault.exe help
-
-# Display help for 'start'
 gamevault.exe help start
+gamevault.exe version
 ```
 
-## URI Examples
+A bare `gamevault.exe` is the same as `show`. Unknown actions show the help
+dialog. The legacy `--uridata "<uri>"` argument is still accepted and performs
+the URI action.
 
-URI examples:
+The examples use the Windows executable name. On Linux and macOS use the
+GameVault binary name instead.
+
+GameVault runs as a single instance. Starting the executable while it is running
+forwards the arguments to the existing window; the action and focus rules above
+still apply.
+
+## URI
 
 ```uri
 gamevault://show
+gamevault://show?gameid=3
 gamevault://show?minimized=true
 gamevault://install?gameid=3
+gamevault://install?gameid=3&versionid=9
 gamevault://uninstall?gameid=3
 gamevault://start?gameid=3
+gamevault://start?gameid=3&autoinstall=false
 gamevault://start?gameid=3&minimized=false
 ```
 
-## Query Examples
+`versionid` on `install` selects a specific game version, which is what the Web UI uses for **Download via GameVault Client**.
 
-Query examples:
+Links received before you sign in are remembered and applied after the client is
+ready, so a cold start does not lose them. Uninstall links always stop at the
+confirmation dialog. URI `query` links are accepted, but there is no response
+channel; use the named pipe for queries.
 
-```uri
-gamevault://query?query=exists&gameid=3
+## Named pipe
+
+The desktop app creates the Windows named pipe `GameVault` when it starts. Another
+program connects, writes one URI line, and reads one line back when the action is
+a query.
+
+```text
 gamevault://query?query=installed&gameid=3
-gamevault://query?query=downloaded&gameid=3
-gamevault://query?query=getname&gameid=3
-gamevault://query?query=getinstalldirectory&gameid=3
-gamevault://query?query=getappversion
-gamevault://query?query=getserverurl
-gamevault://query?query=isloggedin
 ```
 
-## C# Code Example
+The legacy `ShowMainWindow` message brings the main window forward and returns no
+response. Unknown messages are ignored.
 
-The following C# example sends a message through the named pipe:
+Queries return:
+
+| Query                 | Response                                                                  |
+| --------------------- | ------------------------------------------------------------------------- |
+| `exists`              | `True` if the game is installed or the current server knows it.           |
+| `installed`           | `True` if the game is installed for the current server.                   |
+| `downloaded`          | `True` if the game is installed or a download is queued.                  |
+| `getname`             | The game title.                                                           |
+| `getinstalldirectory` | The installation folder, or an empty line when the game is not installed. |
+| `getappversion`       | The GameVault client version.                                             |
+| `getserverurl`        | The connected server URL.                                                 |
+| `isloggedin`          | `True` or `False`.                                                        |
+| `getallgames`         | Base64 of the UTF-8 JSON from the server's `/api/games?limit=-1` request. |
+
+Queries that address a game need `gameid`. Failures return one of
+`error: no game id`, `error: invalid query`, `error: game not found` or
+`error: timeout`. A query that the client cannot answer within ten seconds
+returns `error: timeout`.
+
+### C# example
 
 ```csharp
 using System;
@@ -208,3 +197,19 @@ public static class GameVaultInteraction
     }
 }
 ```
+
+## GameVault+ gate
+
+`install` and `uninstall` require an active GameVault+ subscription for the
+connected server. Without one, the GameVault+ checkout opens instead of acting
+on the game. `start` still works for installed games; for a missing game it only
+auto-installs for subscribers, otherwise it opens the game page.
+
+Calls started from the app's own interface are not affected. Uninstall requests
+from any interface go through the normal confirmation dialog.
+
+## Next steps
+
+- [Playnite integration](./integrations/playnite.md)
+- [Client setup](./client-setup.md)
+- [GameVault 2 usage](../clients/gamevault-2/using.md)

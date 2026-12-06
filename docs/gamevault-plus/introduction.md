@@ -10,8 +10,12 @@ GameVault+ is the optional subscription for GameVault. It funds development and
 adds extra features; the server and clients stay free without it. Features are
 added as they are finished.
 
-:::note GameVault 2
-GameVault+ is currently available in GameVault 1. Support for GameVault 2 is coming soon. The [feature comparison](../clients/feature-parity.md#gamevault) lists every GameVault+ feature and its tracking issue.
+:::note Client support
+GameVault+ works in GameVault 2 and GameVault 1. GameVault 2 supports the
+subscription, Discord Rich Presence, Steam library sync, the Playnite integration
+and the full client APIs. Cloud saves, multiple profiles and custom themes are
+still GameVault 1 only. The[feature comparison](../clients/feature-parity.md#gamevault) lists the status of
+every GameVault+ feature.
 :::
 
 Plans start at €4.99 per month.
@@ -20,13 +24,13 @@ Plans start at €4.99 per month.
 ## Features
 
 - Animated profile pictures
-- [Cloud saves](./cloud-saves.md)
+- [Cloud saves](./cloud-saves.md) (GameVault 1 only)
 - [Playnite integration](./integrations/playnite.md)
 - [Steam integration](./integrations/steam.md)
 - [Discord integration](./integrations/discord.md)
-- [Additional built-in and custom themes](./themes.md)
+- [Additional built-in and custom themes](./themes.md) (GameVault 1 only)
 - [Client APIs](./client-apis.md) for integrations
-- [Multiple profiles](./multi-profile.md) per installation
+- [Multiple profiles](./multi-profile.md) per installation (GameVault 1 only)
 
 ## Pricing
 
@@ -126,8 +130,9 @@ Yes, though not every idea makes it in. Post suggestions on
 
 ### Which client versions are supported?
 
-GameVault+ needs the official client, version 1.9.0.0 or newer, from the
-Microsoft Store or from another installation option.
+GameVault+ works in GameVault 2 (desktop app or Web UI) and in GameVault 1
+version 1.9.0.0 or newer. The subscription follows your Phalcode® account, so you
+can use it in both clients and on every server you connect to.
 
 ### Are bulk or commercial licences available?
 

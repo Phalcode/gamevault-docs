@@ -21,6 +21,8 @@ What lives there:
 
 - `gamevault-settings.json`: every setting, including download folders and the
   update channel.
+- `gamevault-plus.json`: the GameVault+ session cookies kept by the desktop app,
+  so the subscription state survives restarts. Deleting it signs GameVault+ out.
 - `cached-images/`: cover art and backgrounds downloaded from the server.
 - `logs/launch-logs/`: output of every game launch. Useful for Wine and Proton
   problems.

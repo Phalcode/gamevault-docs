@@ -1,5 +1,5 @@
 ---
-description: GameVault 1 is the original Windows client, kept in maintenance and required for GameVault+.
+description: GameVault 1 is the original Windows client, kept in maintenance and required for cloud saves, multiple profiles and themes.
 sidebar_position: 1
 ---
 
@@ -10,12 +10,12 @@ feature-complete and receives maintenance fixes only. New features go into
 [GameVault 2](../gamevault-2/overview.md).
 
 GameVault 1 is not deprecated. It still works, and it remains the only client
-with full [GameVault+](../../gamevault-plus/introduction.md) support.
+with cloud saves, multiple profiles and GameVault+ themes.
 
 ## When to use it
 
-- You depend on GameVault+ features such as cloud saves, multiple profiles,
-  themes or the Steam, Discord and Playnite integrations.
+- You depend on GameVault+ cloud saves, multiple profiles or themes, which are
+  still GameVault 1 only.
 - You want the Microsoft Store distribution with its automatic updates.
 - You are on Windows and prefer the most mature client.
 

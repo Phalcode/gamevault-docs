@@ -10,26 +10,34 @@ interface as the desktop app, so the library, game pages, settings, community
 and administration pages look and behave the same. What a browser cannot do is
 local automation: extraction, installation, launching and playtime tracking.
 
-| Capability                             | Desktop app       | Web UI                       |
-| -------------------------------------- | ----------------- | ---------------------------- |
-| Browse library, search, filters        | ✅                | ✅                           |
-| Game pages, media, metadata            | ✅                | ✅                           |
-| Progress, community, profiles          | ✅                | ✅                           |
-| Administration                         | ✅                | ✅                           |
-| Streamer / OPSEC mode                  | ✅                | ✅                           |
-| Interface translation                  | ✅ local engine   | ⚠️ browser translation       |
-| Download game files                    | ✅ download queue | ✅ direct browser download   |
-| Playtime tracking while playing        | ✅                | ❌                           |
-| Extract and install games              | ✅ automatic      | ❌ manual                    |
-| Launch games                           | ✅                | ❌                           |
-| Hand off a download to the desktop app | n/a               | ✅ via `gamevault://install` |
-| Local folders, shortcuts, tray         | ✅                | ❌                           |
-| Updater                                | ✅ built-in       | ⚠️ via the server admin page |
+| Capability                                | Desktop app       | Web UI                                    |
+| ----------------------------------------- | ----------------- | ----------------------------------------- |
+| Browse library, search, filters           | ✅                | ✅                                        |
+| Game pages, media, metadata               | ✅                | ✅                                        |
+| Progress, community, profiles             | ✅                | ✅                                        |
+| Administration                            | ✅                | ✅                                        |
+| Streamer / OPSEC mode                     | ✅                | ✅                                        |
+| Interface translation                     | ✅ local engine   | ⚠️ browser translation                    |
+| Download game files                       | ✅ download queue | ✅ direct browser download                |
+| Playtime tracking while playing           | ✅                | ❌                                        |
+| Extract and install games                 | ✅ automatic      | ❌ manual                                 |
+| Launch games                              | ✅                | ❌                                        |
+| Hand off a download to the desktop app    | n/a               | ✅ via `gamevault://install` (GameVault+) |
+| Local folders, shortcuts, tray            | ✅                | ❌                                        |
+| GameVault+ account and subscription       | ✅                | ✅                                        |
+| Discord presence, Steam sync, client APIs | ✅                | ❌                                        |
+| Updater                                   | ✅ built-in       | ⚠️ via the server admin page              |
 
 The Web UI fits browsing your library from another device, checking what your
 community is playing, or doing administrative work without installing anything.
 If you need installation or playtime tracking, use the
 [desktop app](installation.md).
+
+The **GameVault+** page works in the browser for the account and subscription.
+Discord Rich Presence, Steam library sync and the
+[client APIs](../../gamevault-plus/client-apis.md) need the
+[desktop app](installation.md), because they control local applications and
+files.
 
 The page is served in English and declares itself translatable, so the
 browser's own translation works on it. Passwords, server addresses, file paths

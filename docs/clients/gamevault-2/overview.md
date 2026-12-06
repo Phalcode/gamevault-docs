@@ -10,9 +10,11 @@ It runs on Windows, Linux and macOS, and the same interface is served by the
 server as the [Web UI](web-ui.md) for browser access.
 
 :::note Status
-GameVault 2 is in public beta. Bugs and missing features are expected. If you
-depend on a [GameVault+](../../gamevault-plus/introduction.md) feature, keep
-using [GameVault 1](../gamevault-1/overview.md) for now.
+GameVault 2 is in public beta. Bugs and missing features are expected.
+GameVault+ is available: the account, Discord Rich Presence, Steam library sync,
+Playnite and the client APIs work in GameVault 2. Cloud saves, multiple profiles
+and GameVault+ themes are still GameVault 1 only; the
+[feature comparison](../feature-parity.md#gamevault) lists the remaining gaps.
 :::
 
 ## What it covers
@@ -24,6 +26,8 @@ using [GameVault 1](../gamevault-1/overview.md) for now.
 - Native Linux support with umu-launcher, per-game Proton prefixes and
   gamepad navigation.
 - A built-in updater with stable, early-access and unstable channels.
+- The **GameVault+** page for the subscription, Discord Rich Presence, Steam
+  library sync and the client APIs used by Playnite and other tools.
 
 The [feature comparison](../feature-parity.md) shows what GameVault 2 does not
 support yet and links to the tracking issue for each gap.
@@ -50,4 +54,6 @@ support yet and links to the tracking issue for each gap.
 
 - [Connect to a server](../../getting-started/connect-to-server.md)
 - [Migrating from GameVault 1](../../getting-started/migrating-from-gamevault-1.md)
+- [GameVault+ setup](../../gamevault-plus/client-setup.md)
+- [Client APIs](../../gamevault-plus/client-apis.md)
 - [Troubleshooting](../../troubleshooting.md)

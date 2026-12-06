@@ -24,8 +24,8 @@ instance.
 ## Which client should I use?
 
 [GameVault 2](clients/gamevault-2/overview.md) for Windows, Linux and macOS, or
-[GameVault 1](clients/gamevault-1/overview.md) if you need a GameVault+ feature
-or the Microsoft Store distribution. The
+[GameVault 1](clients/gamevault-1/overview.md) for the Microsoft Store
+distribution and the GameVault+ features that are still GameVault 1 only. The
 [feature comparison](clients/feature-parity.md) has the full matrix.
 
 ## Is GameVault 2 ready for daily use?
@@ -61,9 +61,11 @@ funds development.
 
 ## Is GameVault+ available in GameVault 2?
 
-Not yet; it requires GameVault 1. The
-[feature comparison](clients/feature-parity.md#gamevault) lists every feature
-with its tracking issue.
+Yes. GameVault 2 supports the GameVault+ account and subscription, Discord Rich
+Presence, Steam library sync, Playnite and the client APIs. Cloud saves, multiple
+profiles, animated profile pictures and GameVault+ themes are still GameVault 1
+only; the [feature comparison](clients/feature-parity.md#gamevault) lists every
+feature with its status.
 
 ## How do I get Early Access builds?
 
