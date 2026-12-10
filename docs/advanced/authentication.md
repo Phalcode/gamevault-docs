@@ -229,6 +229,78 @@ Replace `auth.example.com` with the address of your Authelia instance and `gamev
 
 See the [Authelia OpenID Connect documentation](https://www.authelia.com/configuration/identity-providers/openid-connect/clients/) for all client options.
 
+#### Authentik
+
+Create an OAuth2/OpenID provider and an application in Authentik. Set the redirect URI to the GameVault callback URL, choose the confidential client type, and select a signing key in the provider. Without a signing key Authentik signs tokens symmetrically, and GameVault cannot verify them through the JWKS.
+
+```env
+AUTH_OAUTH2_CLIENT_ID=the-client-id
+AUTH_OAUTH2_CLIENT_SECRET=the-client-secret
+AUTH_OAUTH2_AUTH_URL=https://auth.example.com/application/o/authorize/
+AUTH_OAUTH2_TOKEN_URL=https://auth.example.com/application/o/token/
+AUTH_OAUTH2_USERINFO_URL=https://auth.example.com/application/o/userinfo/
+AUTH_OAUTH2_ISSUER_URL=https://auth.example.com/application/o/gamevault/
+AUTH_OAUTH2_JWKS_URL=https://auth.example.com/application/o/gamevault/jwks/
+AUTH_OAUTH2_CALLBACK_URL=https://gamevault.example.com/api/auth/oauth2/login
+AUTH_OAUTH2_VERIFY_ID_TOKEN=true
+```
+
+Replace `gamevault` with the application slug. Copy the issuer from the discovery document, including the trailing slash, because GameVault compares it with the `iss` claim of the ID token.
+
+#### Keycloak
+
+Create a client in your realm, enable Client authentication, and add the GameVault callback URL as a valid redirect URI. Keep the standard flow enabled.
+
+```env
+AUTH_OAUTH2_CLIENT_ID=gamevault
+AUTH_OAUTH2_CLIENT_SECRET=the-client-secret
+AUTH_OAUTH2_AUTH_URL=https://keycloak.example.com/realms/gamevault/protocol/openid-connect/auth
+AUTH_OAUTH2_TOKEN_URL=https://keycloak.example.com/realms/gamevault/protocol/openid-connect/token
+AUTH_OAUTH2_USERINFO_URL=https://keycloak.example.com/realms/gamevault/protocol/openid-connect/userinfo
+AUTH_OAUTH2_ISSUER_URL=https://keycloak.example.com/realms/gamevault
+AUTH_OAUTH2_JWKS_URL=https://keycloak.example.com/realms/gamevault/protocol/openid-connect/certs
+AUTH_OAUTH2_CALLBACK_URL=https://gamevault.example.com/api/auth/oauth2/login
+AUTH_OAUTH2_VERIFY_ID_TOKEN=true
+```
+
+Replace `gamevault` in the URLs with your realm name.
+
+#### ZITADEL
+
+Create a Web application in ZITADEL and choose `Post` as the authentication method. Add the GameVault callback URL as a redirect URI, then use the application's client ID and secret.
+
+```env
+AUTH_OAUTH2_CLIENT_ID=the-client-id
+AUTH_OAUTH2_CLIENT_SECRET=the-client-secret
+AUTH_OAUTH2_AUTH_URL=https://zitadel.example.com/oauth/v2/authorize
+AUTH_OAUTH2_TOKEN_URL=https://zitadel.example.com/oauth/v2/token
+AUTH_OAUTH2_USERINFO_URL=https://zitadel.example.com/oidc/v1/userinfo
+AUTH_OAUTH2_ISSUER_URL=https://zitadel.example.com
+AUTH_OAUTH2_JWKS_URL=https://zitadel.example.com/oauth/v2/keys
+AUTH_OAUTH2_CALLBACK_URL=https://gamevault.example.com/api/auth/oauth2/login
+AUTH_OAUTH2_VERIFY_ID_TOKEN=true
+```
+
+ZITADEL returns `profile` and `email` claims from the userinfo endpoint instead of the ID token, so keep `AUTH_OAUTH2_USERINFO_URL` configured.
+
+#### Pocket ID
+
+Create an OIDC client in Pocket ID, choose the confidential client type, and add the GameVault callback URL. On the client's access tab, select the user groups that may sign in; a new client allows nobody by default.
+
+```env
+AUTH_OAUTH2_CLIENT_ID=the-client-id
+AUTH_OAUTH2_CLIENT_SECRET=the-client-secret
+AUTH_OAUTH2_AUTH_URL=https://id.example.com/authorize
+AUTH_OAUTH2_TOKEN_URL=https://id.example.com/api/oidc/token
+AUTH_OAUTH2_USERINFO_URL=https://id.example.com/api/oidc/userinfo
+AUTH_OAUTH2_ISSUER_URL=https://id.example.com
+AUTH_OAUTH2_JWKS_URL=https://id.example.com/.well-known/jwks.json
+AUTH_OAUTH2_CALLBACK_URL=https://gamevault.example.com/api/auth/oauth2/login
+AUTH_OAUTH2_VERIFY_ID_TOKEN=true
+```
+
+Replace `id.example.com` with your Pocket ID `APP_URL`.
+
 ### Debugging OAuth2 Authentication
 
 You can set the environment variable `SERVER_LOG_LEVEL` environment variable to `debug` to receive detailed logs about the authentication process.
