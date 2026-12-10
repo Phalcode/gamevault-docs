@@ -34,6 +34,19 @@ You do not need a server to look around. Use our demo instance:
 **Password**: demodemo
 :::
 
+## Quick start with Docker Compose
+
+1. **Set up.** With Docker installed, copy the [Docker Compose example](./server/setup/docker-compose.md#step-1-creating-a-docker-compose-file) into `docker-compose.yml`. Replace the example paths and database passwords, then put one [supported game file](./server/adding-games.md) in the folder mounted at `/files`.
+2. **Start.** From the directory containing `docker-compose.yml`, run:
+
+   ```bash
+   docker compose up -d
+   ```
+
+3. **See your first game.** On your local network, open `http://<server-ip>:8080` (or use your configured port). Register the [first account](./server/user-management.md), then open the library. Your game appears once the server indexes it.
+
+Using a NAS or a different setup? See all [supported installation methods](./server/setup/setup.md).
+
 ## Getting started
 
 | I want to…                     | Start here                                                                    |
