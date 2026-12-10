@@ -179,6 +179,54 @@ AUTH_OAUTH2_SCOPES=openid,email,identify
 AUTH_OAUTH2_USERINFO_URL=https://discord.com/api/users/@me
 ```
 
+#### Authelia
+
+Create a confidential client in Authelia. Authelia expects a PBKDF2 hash as `client_secret`, while GameVault needs the plain secret. Generate a pair with:
+
+```bash
+docker run --rm authelia/authelia:latest authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 72 --random.charset rfc3986
+```
+
+Put the hash in the Authelia client and the plain secret in `AUTH_OAUTH2_CLIENT_SECRET`.
+
+```yaml
+identity_providers:
+  oidc:
+    clients:
+      - client_id: "gamevault"
+        client_name: "GameVault"
+        client_secret: "$pbkdf2-sha512$..."
+        public: false
+        redirect_uris:
+          - "https://gamevault.example.com/api/auth/oauth2/login"
+        scopes:
+          - "openid"
+          - "email"
+          - "profile"
+        token_endpoint_auth_method: "client_secret_post"
+        require_pkce: false
+```
+
+```env
+AUTH_OAUTH2_CLIENT_ID=gamevault
+AUTH_OAUTH2_CLIENT_SECRET=the-plain-secret
+AUTH_OAUTH2_AUTH_URL=https://auth.example.com/api/oidc/authorization
+AUTH_OAUTH2_TOKEN_URL=https://auth.example.com/api/oidc/token
+AUTH_OAUTH2_USERINFO_URL=https://auth.example.com/api/oidc/userinfo
+AUTH_OAUTH2_ISSUER_URL=https://auth.example.com
+AUTH_OAUTH2_JWKS_URL=https://auth.example.com/jwks.json
+AUTH_OAUTH2_CALLBACK_URL=https://gamevault.example.com/api/auth/oauth2/login
+AUTH_OAUTH2_VERIFY_ID_TOKEN=true
+```
+
+Authelia uses its base URL as the issuer. Do not append a path such as `/application/o/gamevault`; that is an Authentik URL scheme, and GameVault rejects tokens whose `iss` claim does not match.
+
+`token_endpoint_auth_method` has to be `client_secret_post`. GameVault sends `client_id` and `client_secret` in the token request body. The Authelia default of `client_secret_basic` fails with `invalid_client`.
+
+`AUTH_OAUTH2_JWKS_URL` has to point at the JWK Set, `https://auth.example.com/jwks.json`. The discovery document at `/.well-known/openid-configuration` is not a JWK Set, and `createRemoteJWKSet` cannot read it. Alternatively, remove `AUTH_OAUTH2_JWKS_URL` and let GameVault resolve `jwks_uri` through discovery from `AUTH_OAUTH2_ISSUER_URL`.
+
+See the [Authelia OpenID Connect documentation](https://www.authelia.com/configuration/identity-providers/openid-connect/clients/) for all client options.
+
 ### Debugging OAuth2 Authentication
 
 You can set the environment variable `SERVER_LOG_LEVEL` environment variable to `debug` to receive detailed logs about the authentication process.
