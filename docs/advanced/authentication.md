@@ -141,9 +141,11 @@ Setting up single sign-on (SSO) using OAuth2 authentication for GameVault requir
 Without further settings GameVault reads the user data from the `id_token` without checking its signature. For OpenID Connect providers switch verification on:
 
 ```env
-AUTH_OAUTH2_ISSUER_URL=https://auth.example.com/application/o/gamevault
+AUTH_OAUTH2_ISSUER_URL=https://auth.example.com
 AUTH_OAUTH2_VERIFY_ID_TOKEN=true
 ```
+
+Use the exact issuer value from your identity provider's discovery document.
 
 GameVault then fetches the JWKS through OpenID Connect discovery
 (`{issuer}/.well-known/openid-configuration`, or the configured
@@ -154,30 +156,13 @@ GameVault then fetches the JWKS through OpenID Connect discovery
 keep working: the server logs a warning and falls back to the decoded claims.
 All four switches are described under [AUTH](../server/configuration.md#auth).
 
-### Examples
+### Example Configurations
 
-You can find working example configurations for popular identity providers below to get an idea of how to set them up.
+Provider-specific settings are documented on separate pages:
 
-#### Google
-
-```env
-AUTH_OAUTH2_CLIENT_ID=XXXXXXXXXXXX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.apps.googleusercontent.com
-AUTH_OAUTH2_CLIENT_SECRET=XXXXXX-XXXXXXXXXXXX-XXXXXXXXXXXX
-AUTH_OAUTH2_AUTH_URL=https://accounts.google.com/o/oauth2/v2/auth
-AUTH_OAUTH2_TOKEN_URL=https://oauth2.googleapis.com/token
-AUTH_OAUTH2_USERINFO_URL=https://www.googleapis.com/oauth2/v3/userinfo
-```
-
-#### Discord
-
-```env
-AUTH_OAUTH2_CLIENT_ID=XXXXXXXXXXXXXXXXXXXXXXXX
-AUTH_OAUTH2_CLIENT_SECRET=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-AUTH_OAUTH2_AUTH_URL=https://discord.com/oauth2/authorize
-AUTH_OAUTH2_TOKEN_URL=https://discord.com/api/oauth2/token
-AUTH_OAUTH2_SCOPES=openid,email,identify
-AUTH_OAUTH2_USERINFO_URL=https://discord.com/api/users/@me
-```
+- [Authelia](./example-configurations/authelia.md)
+- [Google](./example-configurations/google.md)
+- [Discord](./example-configurations/discord.md)
 
 ### Debugging OAuth2 Authentication
 
