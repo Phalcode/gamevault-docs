@@ -158,11 +158,76 @@ All four switches are described under [AUTH](../server/configuration.md#auth).
 
 ### Example Configurations
 
-Provider-specific settings are documented on separate pages:
+You can find working example configurations for popular identity providers below to get an idea of how to set them up.
 
-- [Authelia](./example-configurations/authelia.md)
-- [Google](./example-configurations/google.md)
-- [Discord](./example-configurations/discord.md)
+#### Google
+
+```env
+AUTH_OAUTH2_CLIENT_ID=XXXXXXXXXXXX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.apps.googleusercontent.com
+AUTH_OAUTH2_CLIENT_SECRET=XXXXXX-XXXXXXXXXXXX-XXXXXXXXXXXX
+AUTH_OAUTH2_AUTH_URL=https://accounts.google.com/o/oauth2/v2/auth
+AUTH_OAUTH2_TOKEN_URL=https://oauth2.googleapis.com/token
+AUTH_OAUTH2_USERINFO_URL=https://www.googleapis.com/oauth2/v3/userinfo
+```
+
+#### Discord
+
+```env
+AUTH_OAUTH2_CLIENT_ID=XXXXXXXXXXXXXXXXXXXXXXXX
+AUTH_OAUTH2_CLIENT_SECRET=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+AUTH_OAUTH2_AUTH_URL=https://discord.com/oauth2/authorize
+AUTH_OAUTH2_TOKEN_URL=https://discord.com/api/oauth2/token
+AUTH_OAUTH2_SCOPES=openid,email,identify
+AUTH_OAUTH2_USERINFO_URL=https://discord.com/api/users/@me
+```
+
+#### Authelia
+
+[Authelia](https://www.authelia.com) can act as an OpenID Connect provider. Create a confidential client for GameVault and generate a client secret pair. Authelia stores the hash, GameVault needs the plain secret:
+
+```bash
+docker run --rm authelia/authelia:latest authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 72 --random.charset rfc3986
+```
+
+Use the printed hash in the Authelia client and the printed secret in `AUTH_OAUTH2_CLIENT_SECRET`.
+
+```yaml
+identity_providers:
+  oidc:
+    clients:
+      - client_id: "gamevault"
+        client_name: "GameVault"
+        client_secret: "$pbkdf2-sha512$..."
+        public: false
+        redirect_uris:
+          - "https://gamevault.example.com/api/auth/oauth2/login"
+        scopes:
+          - "openid"
+          - "email"
+          - "profile"
+        token_endpoint_auth_method: "client_secret_post"
+        require_pkce: false
+```
+
+```env
+AUTH_OAUTH2_CLIENT_ID=gamevault
+AUTH_OAUTH2_CLIENT_SECRET=the-plain-secret
+AUTH_OAUTH2_AUTH_URL=https://auth.example.com/api/oidc/authorization
+AUTH_OAUTH2_TOKEN_URL=https://auth.example.com/api/oidc/token
+AUTH_OAUTH2_USERINFO_URL=https://auth.example.com/api/oidc/userinfo
+AUTH_OAUTH2_ISSUER_URL=https://auth.example.com
+AUTH_OAUTH2_JWKS_URL=https://auth.example.com/jwks.json
+AUTH_OAUTH2_CALLBACK_URL=https://gamevault.example.com/api/auth/oauth2/login
+AUTH_OAUTH2_VERIFY_ID_TOKEN=true
+```
+
+Replace `auth.example.com` with the address of your Authelia instance and `gamevault.example.com` with the public address of your GameVault server.
+
+`AUTH_OAUTH2_ISSUER_URL` is Authelia's base URL. It has to match the issuer in Authelia's discovery document, because GameVault compares it with the `iss` claim of the ID token. `AUTH_OAUTH2_JWKS_URL` must point at the JWK Set, `https://auth.example.com/jwks.json`. The discovery document is not a JWK Set; alternatively you can omit `AUTH_OAUTH2_JWKS_URL` and let GameVault read `jwks_uri` through discovery.
+
+`token_endpoint_auth_method` has to be `client_secret_post`, because GameVault sends the client credentials in the token request body. Authelia's default, `client_secret_basic`, fails with `invalid_client`. `require_pkce` has to be `false`, because GameVault does not send a PKCE challenge.
+
+See the [Authelia OpenID Connect documentation](https://www.authelia.com/configuration/identity-providers/openid-connect/clients/) for all client options.
 
 ### Debugging OAuth2 Authentication
 
